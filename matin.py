@@ -1,11 +1,6 @@
 # ============================================================================
 # SECTION 0 — IMPORTS
 # ============================================================================
-# Binds external libraries. No computation.
-#
-# --- FORMULAS ---
-# None. Module bindings only.
-# ============================================================================
 
 import os, csv, zipfile, random, pickle, warnings
 from pathlib import Path
