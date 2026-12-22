@@ -1,22 +1,4 @@
 # ============================================================================
-# PCG SYNTHETIC SUBSTITUTION STUDY
-# How much real heart-sound data can VAE-generated synthetic recordings replace?
-# ============================================================================
-# A controlled substitution experiment on PhysioNet/CinC 2016.
-#
-# For each budget f in {0.1, ..., 0.9}:
-#   1. Keep f * |D_pool| real recordings as SM (small measured).
-#   2. Train one VAE per class on SM.
-#   3. Generate (1 - f) * |D_pool| synthetic recordings.
-#   4. Build SA = SM U synthetic (same size as the pool).
-#   5. LM = the whole pool as real data (upper bound).
-#   6. Train three classifiers (GoogLeNet, AttentionCNN, AST) on each set.
-#   7. Pick a threshold on D_thr, score on D_test.
-#   8. Repeat for TRAIN_SEEDS; report mean +/- std across seeds.
-# ============================================================================
-
-
-# ============================================================================
 # SECTION 0 — IMPORTS
 # ============================================================================
 # Standard library, scientific stack, PyTorch, scikit-learn, plotting.
@@ -46,15 +28,6 @@ import matplotlib                                   # plotting
 matplotlib.use("Agg")                               # non-interactive backend
 import matplotlib.pyplot as plt                     # pyplot
 warnings.filterwarnings("ignore", category=UserWarning)  # silence warnings
-
-# ----------------------------------------------------------------------------
-# NOTE on patient-wise split (limitation #7):
-# PhysioNet/CinC 2016 does NOT ship patient IDs in REFERENCE.csv. The
-# recordings are anonymised, so a strict patient-wise split cannot be built
-# from the public release. The splits below are recording-level and stratified
-# by class. If you have access to patient metadata, replace the split logic
-# in main() by a GroupShuffleSplit on patient_id.
-# ----------------------------------------------------------------------------
 
 # ----------------------------------------------------------------------------
 # Minimum expected library versions. If the installed version is lower,
